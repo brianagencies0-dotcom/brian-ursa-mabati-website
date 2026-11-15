@@ -4,7 +4,9 @@ const SectionHeading = ({
   title,
   description,
   align = "left",
+  as: HeadingTag = "h2",
   className = "",
+  headingClassName = "",
 }) => {
   const alignment =
     align === "center" ? "text-center mx-auto" : "text-left";
@@ -17,9 +19,11 @@ const SectionHeading = ({
         </p>
       )}
 
-      <h2 className="text-2xl font-bold leading-tight text-dark sm:text-3xl lg:text-4xl">
+      <HeadingTag
+        className={`text-2xl font-bold leading-tight text-dark sm:text-3xl lg:text-4xl ${headingClassName}`}
+      >
         {title}
-      </h2>
+      </HeadingTag>
 
       {description && (
         <p className="mt-4 text-base leading-relaxed text-muted">

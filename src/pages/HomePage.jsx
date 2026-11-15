@@ -14,12 +14,15 @@ const HomePage = () => {
 
       <section id="home" className="min-h-screen bg-page py-16">
         <Container>
-          <SectionHeading
-            eyebrow="Brian Agencies"
-            title="Quality Roofing Solutions Across Kenya"
-            description="Explore quality roofing products and get assistance choosing the right materials for your project."
-            align="center"
-          />
+        
+<SectionHeading
+  as="h1"
+  eyebrow="Brian Agencies"
+  title="Quality Roofing Solutions Across Kenya"
+  description="Explore quality roofing products and get assistance choosing the right materials for your project."
+  align="center"
+/>
+
 
           <div className="mt-8 flex flex-wrap justify-center gap-4">
             <Button href="/products">Explore Products</Button>
