@@ -5,7 +5,7 @@ import { whatsappLink } from "../../data/companyInfo";
 
 const HeroSection = () => {
   return (
-    <section className="relative overflow-hidden bg-[#123D2A] py-20 text-white sm:py-28">
+    <section className="relative overflow-hidden bg-[#123D2A] py-20 text-white sm:py-8">
       <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-green-500/10 blur-3xl" />
 
       <Container>

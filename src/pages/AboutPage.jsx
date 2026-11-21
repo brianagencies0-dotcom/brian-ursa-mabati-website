@@ -1,29 +1,29 @@
 
-import Container from "../components/common/Container";
 import SEO from "../components/common/SEO";
+
+import AboutHero from "../components/about/AboutHero";
+import BrianProfile from "../components/about/BrianProfile";
+import ExperienceSection from "../components/about/ExperienceSection";
+import ServicesSection from "../components/about/ServicesSection";
+import AboutCTA from "../components/about/AboutCTA";
 
 const AboutPage = () => {
   return (
     <>
-  <SEO
-    title="About Brian - URSA Mabati Sales Representative"
-    description="Get to know Brian, an independent URSA Mabati sales representative helping customers explore roofing products and find suitable roofing solutions in Kenya."
-    canonical="/about"
-  />
+      <SEO
+        title="About Brian Agencies | URSA Mabati Kenya"
+        description="Get to know Brian Agencies, a URSA Mabati sales representative based in Kisumu, Kenya. Explore roofing products and get helpful guidance for your project."
+        canonical="/about"
+      />
 
-    <section className="min-h-screen bg-page py-16">
-      <Container>
-        <h1 className="text-3xl font-bold text-brand-900">
-          About Brian
-        </h1>
-
-        <p className="mt-4 text-muted">
-          Learn more about Brian and the roofing assistance he provides.
-        </p>
-      </Container>
-    </section>
-</>
-  
+      <main>
+        <AboutHero />
+        <BrianProfile />
+        <ExperienceSection />
+        <ServicesSection />
+        <AboutCTA />
+      </main>
+    </>
   );
 };
 
