@@ -1,38 +1,25 @@
-import Container from "../components/common/Container";
-import Button from "../components/common/Button";
-import SectionHeading from "../components/common/SectionHeading";
+
 import SEO from "../components/common/SEO";
+import FeaturedProjects from "../sections/home/FeaturedProjects";
+import HeroSection from "../sections/home/HeroSection";
+import ProductCategories from "../sections/home/ProductCategories";
+import TrustStrip from "../sections/home/TrustStrip";
+import WhyChooseUs from "../sections/home/WhyChooseUs";
 
 const HomePage = () => {
   return (
     <>
       <SEO
         title="URSA Mabati Kenya - Roofing Products & Prices"
-        description="Discover URSA Mabati roofing products in Kenya. Explore roofing profiles, colours and specifications, and request a quotation from Brian Agencies."
+        description="Explore URSA Mabati roofing products in Kenya. Get roofing product guidance and request a quotation from Brian Agencies."
         canonical="/"
       />
 
-      <section id="home" className="min-h-screen bg-page py-16">
-        <Container>
-        
-<SectionHeading
-  as="h1"
-  eyebrow="Brian Agencies"
-  title="Quality Roofing Solutions Across Kenya"
-  description="Explore quality roofing products and get assistance choosing the right materials for your project."
-  align="center"
-/>
-
-
-          <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <Button href="/products">Explore Products</Button>
-
-            <Button href="/about" variant="secondary">
-              Learn More
-            </Button>
-          </div>
-        </Container>
-      </section>
+      <HeroSection />
+      <TrustStrip/>
+      <ProductCategories/>
+      <WhyChooseUs />
+      <FeaturedProjects/>
     </>
   );
 };

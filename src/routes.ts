@@ -10,4 +10,5 @@ export default [
   route("about", "./pages/AboutPage.jsx"),
   route("projects", "./pages/ProjectsPage.jsx"),
   route("contact", "./pages/ContactPage.jsx"),
+    route("*", "./pages/NotFoundPage.jsx"),
 ];

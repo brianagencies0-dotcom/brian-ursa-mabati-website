@@ -10,7 +10,7 @@ export const structuredData = {
       "@id": organizationId,
       "name": "Brian Agencies",
       "description":
-        "Brian Agencies is a leading URSA Mabati products sales representative with over seven years of sales experience, helping customers across Kenya explore roofing products and find suitable roofing solutions.",
+        "Brian Agencies is a sales representative of URSA Mabati roofing products, with over seven years of sales experience helping customers across Kenya explore roofing products and suitable roofing solutions.",
       "knowsAbout": [
         "URSA Mabati roofing products",
         "Roofing sheets",

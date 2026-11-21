@@ -26,12 +26,17 @@ type Pages = {
   "/contact": {
     params: {};
   };
+  "/*": {
+    params: {
+      "*": string;
+    };
+  };
 };
 
 type RouteFiles = {
   "root.jsx": {
     id: "root";
-    page: "/" | "/products" | "/about" | "/projects" | "/contact";
+    page: "/" | "/products" | "/about" | "/projects" | "/contact" | "/*";
   };
   "./pages/HomePage.jsx": {
     id: "pages/HomePage";
@@ -53,6 +58,10 @@ type RouteFiles = {
     id: "pages/ContactPage";
     page: "/contact";
   };
+  "./pages/NotFoundPage.jsx": {
+    id: "pages/NotFoundPage";
+    page: "/*";
+  };
 };
 
 type RouteModules = {
@@ -62,4 +71,5 @@ type RouteModules = {
   "pages/AboutPage": typeof import("./src/./pages/AboutPage.jsx");
   "pages/ProjectsPage": typeof import("./src/./pages/ProjectsPage.jsx");
   "pages/ContactPage": typeof import("./src/./pages/ContactPage.jsx");
+  "pages/NotFoundPage": typeof import("./src/./pages/NotFoundPage.jsx");
 };
