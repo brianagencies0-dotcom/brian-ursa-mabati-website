@@ -1,1 +1,0 @@
-var e=`https://wa.me/${{name:`Brian Agencies`,representative:`Brian`,location:`Kisumu, Kenya`,phone:`254741776468`,email:``,website:``,brand:`URSA Mabati`}.phone}`;export{e as t};

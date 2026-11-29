@@ -1,53 +1,65 @@
 
 import { aboutInfo } from "../../data/about";
+import Container from "../common/Container";
 
 const BrianProfile = () => {
   const { introduction, representative, businessName } = aboutInfo;
 
   return (
-    <section className="bg-white py-20 md:py-28">
-      <div className="mx-auto grid max-w-7xl items-center gap-14 px-6 md:grid-cols-2 md:px-10">
-        <div className="order-2 md:order-1">
-          <div className="mb-4 inline-flex rounded-full bg-brand-50 px-4 py-2 text-sm font-semibold text-brand-700">
-            GET TO KNOW US
-          </div>
+    <section className="bg-white py-10 sm:py-12">
+      <Container>
+        <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-10">
 
-          <h2 className="text-3xl font-extrabold text-dark md:text-4xl">
-            {introduction.heading}
-          </h2>
+          {/* PROFILE IMAGE */}
+          <div className="order-1">
+            <div className="relative mx-auto max-w-md">
+              <div className="aspect-[4/4] overflow-hidden rounded-xl bg-brand-50">
+                <img
+                  src="/images/about/brian-profile-placeholder.webp"
+                  alt="Temporary stock portrait representing a business profile - replace with Brian's actual photograph"
+                  className="h-full w-full object-cover"
+                />
+              </div>
 
-          <p className="mt-6 leading-8 text-muted">
-            {introduction.description}
-          </p>
-
-          <p className="mt-4 leading-8 text-muted">
-            {introduction.additionalDescription}
-          </p>
-
-          <div className="mt-8 border-l-4 border-brand-500 pl-5">
-            <p className="font-bold text-dark">{representative}</p>
-            <p className="mt-1 text-sm text-muted">
-              {businessName} | URSA Mabati Sales Representative
-            </p>
-          </div>
-        </div>
-
-        <div className="order-1 md:order-2">
-          <div className="aspect-[4/5] overflow-hidden rounded-2xl bg-brand-50">
-            <img
-              src="/images/brian-profile.jpg"
-              alt="Brian, representative of Brian Agencies"
-              className="h-full w-full object-cover"
-              onError={(event) => {
-                event.currentTarget.style.display = "none";
-              }}
-            />
-            <div className="flex h-full items-center justify-center p-8 text-center text-sm text-brand-700">
-              Add Brian's professional portrait here
+              <div className="absolute bottom-3 left-3 rounded-md bg-brand-900/85 px-3 py-2">
+                <p className="text-xs font-medium text-white">
+                  Temporary stock portrait
+                </p>
+              </div>
             </div>
           </div>
+
+          {/* PROFILE CONTENT */}
+          <div className="order-2">
+            <span className="inline-flex rounded-full bg-brand-50 px-3 py-1.5 text-xs font-bold text-brand-700">
+              GET TO KNOW US
+            </span>
+
+            <h2 className="mt-3 text-2xl font-extrabold text-dark sm:text-3xl">
+              {introduction.heading}
+            </h2>
+
+            <p className="mt-4 text-sm leading-7 text-muted sm:text-base">
+              {introduction.description}
+            </p>
+
+            <p className="mt-3 text-sm leading-7 text-muted sm:text-base">
+              {introduction.additionalDescription}
+            </p>
+
+            <div className="mt-6 border-l-4 border-brand-500 pl-4">
+              <p className="font-bold text-dark">
+                {representative}
+              </p>
+
+              <p className="mt-1 text-sm text-muted">
+                {businessName} | URSA Mabati Sales Representative
+              </p>
+            </div>
+          </div>
+
         </div>
-      </div>
+      </Container>
     </section>
   );
 };

@@ -1,5 +1,5 @@
-
 import { Link } from "react-router-dom";
+import Container from "../common/Container";
 
 const ProductGuidance = () => {
   const steps = [
@@ -24,53 +24,53 @@ const ProductGuidance = () => {
   ];
 
   return (
-    <section className="bg-white py-20 sm:py-24">
-      <div className="mx-auto max-w-7xl px-6 md:px-10">
-        <div className="mx-auto max-w-3xl text-center">
-          <p className="text-sm font-bold uppercase tracking-widest text-brand-700">
+    <section className="bg-white py-10 sm:py-12">
+      <Container>
+        <div className="mx-auto max-w-2xl text-center">
+          <p className="text-xs font-bold uppercase tracking-widest text-brand-700 sm:text-sm">
             GETTING STARTED
           </p>
 
-          <h2 className="mt-4 text-3xl font-extrabold text-gray-900 sm:text-4xl">
+          <h2 className="mt-2 text-2xl font-extrabold text-dark sm:text-3xl">
             Finding the Right Roofing Option
           </h2>
 
-          <p className="mt-5 leading-8 text-muted">
+          <p className="mt-3 text-sm leading-7 text-muted sm:text-base">
             Not sure which roofing product is suitable for your project?
             Start with these simple steps.
           </p>
         </div>
 
-        <div className="mt-14 grid gap-7 md:grid-cols-3">
+        <div className="mt-8 grid gap-4 md:grid-cols-3">
           {steps.map((step) => (
             <article
               key={step.number}
-              className="rounded-2xl border border-gray-100 bg-page p-8"
+              className="rounded-xl border border-brand-100 bg-page p-5 sm:p-6"
             >
-              <span className="text-4xl font-extrabold text-brand-200">
+              <span className="text-3xl font-extrabold text-brand-500">
                 {step.number}
               </span>
 
-              <h3 className="mt-5 text-xl font-bold text-gray-900">
+              <h3 className="mt-3 text-lg font-bold text-dark">
                 {step.title}
               </h3>
 
-              <p className="mt-3 text-sm leading-7 text-muted">
+              <p className="mt-2 text-sm leading-7 text-muted">
                 {step.description}
               </p>
             </article>
           ))}
         </div>
 
-        <div className="mt-10 text-center">
+        <div className="mt-7 text-center">
           <Link
             to="/contact"
-            className="inline-flex rounded-lg border border-brand-700 px-7 py-3.5 font-semibold text-brand-800 transition hover:bg-brand-50"
+            className="inline-flex rounded-lg border border-brand-700 px-5 py-3 text-sm font-semibold text-brand-700 transition hover:bg-brand-50"
           >
-            Contact Brian for Guidance →
+            Contact Brian for Guidance
           </Link>
         </div>
-      </div>
+      </Container>
     </section>
   );
 };

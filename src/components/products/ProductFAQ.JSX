@@ -1,5 +1,5 @@
-
 import { useState } from "react";
+import Container from "../common/Container";
 
 const faqs = [
   {
@@ -33,51 +33,52 @@ const ProductFAQ = () => {
   const [activeIndex, setActiveIndex] = useState(0);
 
   return (
-    <section className="bg-page py-20 sm:py-24">
-      <div className="mx-auto max-w-4xl px-6 md:px-10">
-        <div className="text-center">
-          <p className="text-sm font-bold uppercase tracking-widest text-brand-700">
+    <section className="bg-page py-10 sm:py-12">
+      <Container>
+        <div className="mx-auto max-w-2xl text-center">
+          <p className="text-xs font-bold uppercase tracking-widest text-brand-700 sm:text-sm">
             COMMON QUESTIONS
           </p>
 
-          <h2 className="mt-4 text-3xl font-extrabold text-gray-900 sm:text-4xl">
+          <h2 className="mt-2 text-2xl font-extrabold text-dark sm:text-3xl">
             Frequently Asked Questions
           </h2>
 
-          <p className="mt-5 leading-8 text-muted">
+          <p className="mt-3 text-sm leading-7 text-muted sm:text-base">
             Find answers to common questions about our roofing product
             enquiries.
           </p>
         </div>
 
-        <div className="mt-12 space-y-4">
+        <div className="mx-auto mt-7 max-w-3xl space-y-3">
           {faqs.map((faq, index) => {
             const isOpen = activeIndex === index;
 
             return (
               <article
                 key={faq.question}
-                className="overflow-hidden rounded-xl border border-gray-200 bg-white"
+                className="overflow-hidden rounded-xl border border-brand-100 bg-white"
               >
                 <button
                   type="button"
-                  onClick={() =>
-                    setActiveIndex(isOpen ? -1 : index)
-                  }
+                  onClick={() => setActiveIndex(isOpen ? -1 : index)}
                   aria-expanded={isOpen}
-                  className="flex w-full items-center justify-between gap-5 p-5 text-left sm:p-6"
+                  className="flex w-full items-center justify-between gap-4 p-4 text-left sm:p-5"
                 >
-                  <span className="font-bold text-gray-900">
+                  <span className="text-sm font-bold text-dark sm:text-base">
                     {faq.question}
                   </span>
 
-                  <span className="shrink-0 text-xl font-semibold text-brand-700">
+                  <span
+                    aria-hidden="true"
+                    className="shrink-0 text-xl font-semibold text-brand-700"
+                  >
                     {isOpen ? "−" : "+"}
                   </span>
                 </button>
 
                 {isOpen && (
-                  <div className="border-t border-gray-100 px-5 py-5 text-sm leading-7 text-muted sm:px-6">
+                  <div className="border-t border-brand-100 px-4 py-4 text-sm leading-7 text-muted sm:px-5">
                     {faq.answer}
                   </div>
                 )}
@@ -85,7 +86,7 @@ const ProductFAQ = () => {
             );
           })}
         </div>
-      </div>
+      </Container>
     </section>
   );
 };

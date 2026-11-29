@@ -13,7 +13,10 @@ const ProductFilters = ({
   ];
 
   return (
-    <div className="flex flex-wrap gap-3">
+    <div
+      className="flex flex-wrap gap-3"
+      aria-label="Filter products by category"
+    >
       {filters.map((filter) => {
         const isActive = activeCategory === filter.id;
 

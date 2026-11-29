@@ -14,21 +14,21 @@ const FeaturedProjects = () => {
   }
 
   return (
-    <section className="bg-gray-50 py-20 sm:py-24">
+    <section className="bg-white py-10 sm:py-12">
       <Container>
         <SectionHeading
-          eyebrow="Our work"
-          title="Featured roofing projects"
-          description="Take a look at selected roofing projects and get inspiration for your next build."
+          eyebrow="Roofing inspiration"
+          title="Ideas for Your Next Roofing Project"
+          description="Explore roofing examples and discover ideas for your residential or commercial building."
         />
 
-        <div className="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {featuredProjects.map((project) => (
             <ProjectCard key={project.id} project={project} />
           ))}
         </div>
 
-        <div className="mt-10 flex justify-center">
+        <div className="mt-7 flex justify-center">
           <Button href="/projects">
             Explore All Projects
           </Button>

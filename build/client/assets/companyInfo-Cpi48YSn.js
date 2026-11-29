@@ -1,0 +1,1 @@
+var e={name:`Brian Agencies`,representative:`Brian`,location:`Kisumu, Kenya`,phone:`254741776468`,email:``,website:``,brand:`URSA Mabati`},t=`https://wa.me/${e.phone}`;export{t as n,e as t};
