@@ -95,6 +95,11 @@ export const COMPANY_OPERATIONS = [
   },
 ] as const;
 
+export const LEGAL_LINKS = [
+  { label: 'Privacy Policy', to: '/privacy' },
+  { label: 'Terms of Service', to: '/terms' },
+] as const;
+
 export const FAQ_ITEMS = [
   {
     id: 'pricing',

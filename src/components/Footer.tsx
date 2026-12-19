@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { NAV_LINKS, SITE } from '../data/site';
+import { LEGAL_LINKS, NAV_LINKS, SITE } from '../data/site';
 import { buildGeneralWhatsAppUrl } from '../utils/whatsapp';
 
 export function Footer() {
@@ -12,30 +12,14 @@ export function Footer() {
               to="/"
               className="inline-flex items-center gap-2.5 font-display font-bold text-lg tracking-[-0.03em] text-[var(--color-text)]"
             >
-              <svg
-                width="18"
-                height="14"
-                viewBox="0 0 18 14"
-                fill="none"
-                aria-hidden="true"
-                className="shrink-0 text-[var(--color-accent)]"
-              >
-                <path
-                  d="M1.5 11.5L9 3L16.5 11.5"
-                  stroke="currentColor"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                <path
-                  d="M5 11.5L9 7L13 11.5"
-                  stroke="currentColor"
-                  strokeWidth="1.4"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeOpacity="0.55"
-                />
-              </svg>
+              <img
+                src={SITE.logo}
+                alt="Brian Agencies logo"
+                width={220}
+                height={64}
+                referrerPolicy="no-referrer"
+                className="shrink-0 h-5 sm:h-6 w-auto object-contain"
+              />
               <span>{SITE.name}</span>
             </Link>
             <p className="mt-3 text-sm text-[var(--color-text-muted)] leading-relaxed">
@@ -72,6 +56,34 @@ export function Footer() {
                     </Link>
                   </li>
                 ))}
+              </ul>
+            </div>
+
+            <div>
+              <h2 className="text-sm font-semibold text-[var(--color-text)] mb-3">
+                Legal
+              </h2>
+              <ul className="space-y-2.5">
+                {LEGAL_LINKS.map((link) => (
+                  <li key={link.to}>
+                    <Link
+                      to={link.to}
+                      className="text-sm text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-colors"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+                <li>
+                  <a
+                    href="/sitemap.xml"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-colors"
+                  >
+                    Sitemap
+                  </a>
+                </li>
               </ul>
             </div>
 
