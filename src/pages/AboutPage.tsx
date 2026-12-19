@@ -211,8 +211,8 @@ export function AboutPage() {
 
           <div className="shrink-0 rounded-[var(--radius-md)] bg-white border border-[var(--color-border)] px-6 py-4 inline-flex items-center justify-center self-start md:self-center shadow-sm">
             <img
-              src={SITE.ursaLogo}
-              alt="URSA Building Material logo"
+              src={SITE.logo}
+              alt="Brian Agencies logo"
               width={220}
               height={64}
               referrerPolicy="no-referrer"

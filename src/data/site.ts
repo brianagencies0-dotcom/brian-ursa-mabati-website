@@ -12,7 +12,7 @@ export const SITE = {
   whatsappBase: 'https://wa.me/254741776468',
   heroImageLight: '/images/kenya-roofing-hero.jpg',
   heroImageDark: '/images/kenya-roofing-hero.jpg',
-  ursaLogo: '/assets/images/URSA-LOGO-1-1-1_No_Bg_39aec9ac.png',
+  logo: '/logo.png',
   // Kisumu CBD general coordinates — TODO(owner): replace with exact yard or office pin
   mapCoords: {
     lat: -0.0917,
