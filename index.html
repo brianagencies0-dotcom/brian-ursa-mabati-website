@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Brian Agencies – URSA Mabati Roofing Kisumu, Kenya</title>
+    <meta
+      name="description"
+      content="Independent URSA Mabati sales company in Kisumu, Kenya. Compare roofing profiles, view real builds, and request a WhatsApp quotation today."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="geo.region" content="KE-KSM" />
+    <meta name="geo.placename" content="Kisumu" />
+    <meta name="theme-color" content="#fafbf9" />
+
+    <!-- OpenGraph / Social Sharing Cards -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_KE" />
+    <meta property="og:site_name" content="Brian Agencies" />
+    <meta
+      property="og:title"
+      content="Brian Agencies – URSA Mabati Roofing Kisumu, Kenya"
+    />
+    <meta
+      property="og:description"
+      content="Independent URSA Mabati sales company in Kisumu, Kenya. Compare roofing profiles, view real builds, and request a WhatsApp quotation today."
+    />
+    <meta property="og:image" content="/images/kenya-roofing-hero.jpg" />
+    <meta property="og:image:width" content="1376" />
+    <meta property="og:image:height" content="768" />
+    <meta
+      property="og:image:alt"
+      content="Finished Kenyan dressed-stone bungalow featuring a crisp multi-hipped matte charcoal URSA Mabati metal tile roof"
+    />
+
+    <!-- Twitter / X Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Brian Agencies – URSA Mabati Roofing Kisumu, Kenya"
+    />
+    <meta
+      name="twitter:description"
+      content="Independent URSA Mabati sales company in Kisumu, Kenya. Compare roofing profiles, view real builds, and request a WhatsApp quotation today."
+    />
+    <meta name="twitter:image" content="/images/kenya-roofing-hero.jpg" />
+    <meta
+      name="twitter:image:alt"
+      content="Finished Kenyan dressed-stone bungalow featuring a crisp multi-hipped matte charcoal URSA Mabati metal tile roof"
+    />
+
+    <!-- Architectural Typography: Plus Jakarta Sans + Inter + JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('brian-agencies-theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = stored === 'dark' || (stored !== 'light' && prefersDark);
+          if (isDark) {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) {
+            meta.setAttribute('content', isDark ? '#070a08' : '#fafbf9');
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Schema.org Structured Data (LocalBusiness + WebSite + FAQPage) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "LocalBusiness",
+            "@id": "#brian-agencies",
+            "name": "Brian Agencies",
+            "description": "Independent URSA Mabati sales representative based in Kisumu, Kenya, supplying roofing guidance, quotations, and free delivery in Kisumu and surrounding areas.",
+            "telephone": "+254741776468",
+            "image": "/images/kenya-roofing-hero.jpg",
+            "logo": "/assets/images/URSA-LOGO-1-1-1_No_Bg_39aec9ac.png",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Kisumu",
+              "addressRegion": "Kisumu County",
+              "addressCountry": "KE"
+            },
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": -0.0917,
+              "longitude": 34.768
+            },
+            "areaServed": {
+              "@type": "Country",
+              "name": "Kenya"
+            },
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "telephone": "+254741776468",
+              "contactType": "sales",
+              "areaServed": "KE",
+              "availableLanguage": ["en", "sw"]
+            },
+            "sameAs": [
+              "https://wa.me/254741776468"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "name": "Brian Agencies",
+            "description": "URSA Mabati roofing profiles, comparisons, gallery, and WhatsApp quotation desk serving Kisumu and Kenya.",
+            "inLanguage": "en-KE"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Why are sheet prices not listed on the website?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Roofing steel prices shift with material costs, profile selection, and order quantities. Send your project details to our sales desk on WhatsApp for current pricing."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does delivery work inside and outside Kisumu?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Orders delivered within Kisumu and surrounding areas qualify for free delivery. For other counties across Kenya, we confirm dispatch options inside your quotation."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is Brian Agencies the manufacturer?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Brian Agencies is an independent URSA Mabati sales representative based in Kisumu providing product guidance, quotations, and customer follow-up."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,16 +1,37 @@
-# React + Vite
+# Brian Agencies — URSA Mabati Roofing (Kisumu, Kenya)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Independent URSA Mabati sales representative serving homeowners, fundis, developers, and contractors across Kenya. Browse roofing profiles, compare options, and request a quotation on WhatsApp.
 
-Currently, two official plugins are available:
+## Tech stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React 19 + React Router DOM (SPA)
+- Vite
+- Tailwind CSS 4
+- TypeScript
+- Framer Motion, GSAP, Lucide React, Leaflet
 
-## React Compiler
+## Run locally
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+**Prerequisites:** Node.js
 
-## Expanding the ESLint configuration
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # production build to dist/
+npm run preview    # preview the production build
+npm run lint       # TypeScript type check
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Project structure
+
+- `src/pages` — Home, Products, About, Projects (gallery), Contact, 404
+- `src/components` — shared UI components (Nav, Footer, Hero, CtaBand, WhatsAppFab, …)
+- `src/data` — `site.ts` (brand/contact info), `products.ts`, `gallery.ts`
+- `src/styles/tokens.css` — semantic design tokens
+- `src/hooks` — `useTheme`, `usePageMeta`, `useReveal`
+- `src/utils` — WhatsApp enquiry building, product comparison
+- `public/` — static assets (hero image, logos, product/gallery images)
+
+## Brand
+
+Brian Agencies is an independent URSA Mabati sales representative based in Kisumu, Kenya — not the manufacturer. WhatsApp sales desk: `https://wa.me/254741776468` (+254 741 776 468). Free delivery within Kisumu and surrounding areas.

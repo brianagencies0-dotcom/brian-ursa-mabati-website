@@ -1,37 +1,374 @@
 @import "tailwindcss";
-
-@theme {
-  --color-brand-50: #f0fdf4;
-  --color-brand-100: #dcfce7;
-  --color-brand-500: #16a34a;
-  --color-brand-700: #15803d;
-  --color-brand-900: #14532d;
-
-  --color-dark: #111827;
-  --color-muted: #64748b;
-  --color-page: #f8fafc;
-
-  --font-heading: "Manrope", sans-serif;
-  --font-body: "Inter", sans-serif;
-}
+@custom-variant dark (&:where(.dark, .dark *));
+@import "./styles/tokens.css";
+@import "leaflet/dist/leaflet.css";
 
 @layer base {
   html {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: 16px;
     scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
   }
 
   body {
-    font-family: var(--font-body);
-    background: white;
-    color: var(--color-dark);
-    margin: 0;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    min-height: 100svh;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   h1, h2, h3, h4 {
-    font-family: var(--font-heading);
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: -0.025em;
   }
 
-  button, a {
-    -webkit-tap-highlight-color: transparent;
+  a, button, [role="button"], summary {
+    cursor: pointer;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.font-mono-label {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.type-display {
+  font-family: var(--font-display);
+  font-size: var(--fs-display);
+  line-height: 1.03;
+  letter-spacing: -0.036em;
+  text-wrap: balance;
+}
+
+.type-h1 {
+  font-family: var(--font-display);
+  font-size: var(--fs-h1);
+  line-height: 1.07;
+  letter-spacing: -0.032em;
+  text-wrap: balance;
+}
+
+.type-h2 {
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  line-height: 1.13;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+
+.type-mono {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.015em;
+}
+
+/* Masked headline line reveal helper for GSAP (preserves descenders like g, y, p) */
+.reveal-mask {
+  overflow: hidden;
+  display: block;
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
+}
+
+/* Liquid-glass floating nav surface (Samasante Glass aesthetic) */
+.liquid-glass-nav {
+  background: var(--color-nav-bg);
+  border: 1px solid var(--color-nav-border);
+  box-shadow: var(--shadow-nav);
+  backdrop-filter: blur(22px) saturate(1.45);
+  -webkit-backdrop-filter: blur(22px) saturate(1.45);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .liquid-glass-nav {
+    background: var(--color-surface);
+  }
+}
+
+/* Glass card with subtle cursor spotlight */
+.spotlight-card {
+  position: relative;
+  isolation: isolate;
+  box-shadow: var(--shadow-card);
+  transition:
+    transform 0.36s var(--ease-out),
+    border-color 0.28s ease,
+    box-shadow 0.36s var(--ease-out);
+}
+
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 35%),
+    var(--glass-spotlight),
+    transparent 65%
+  );
+  transition: opacity 0.28s ease;
+}
+
+.spotlight-card:hover {
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-3px);
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+/* Double-line rolling kinetic button text (inspired by trans-cendance.vercel.app) */
+.kinetic-label {
+  position: relative;
+  display: inline-grid;
+  overflow: hidden;
+  line-height: 1.2;
+}
+
+.kinetic-label > span {
+  grid-area: 1 / 1;
+  display: inline-block;
+  transition: transform 0.38s var(--ease-out), opacity 0.32s var(--ease-out);
+}
+
+.kinetic-label > span:last-child {
+  transform: translateY(115%);
+  opacity: 0;
+}
+
+.group:hover .kinetic-label > span:first-child,
+.group:focus-visible .kinetic-label > span:first-child {
+  transform: translateY(-115%);
+  opacity: 0;
+}
+
+.group:hover .kinetic-label > span:last-child,
+.group:focus-visible .kinetic-label > span:last-child {
+  transform: translateY(0%);
+  opacity: 1;
+}
+
+/* Oversized translucent architectural numeral behind rail cards (style.ai.id inspired) */
+.rail-numeral {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.06em;
+  line-height: 0.8;
+  color: var(--numeral-color);
+  user-select: none;
+  pointer-events: none;
+  transition: color 0.35s ease;
+}
+
+.group\/rail-item:hover .rail-numeral {
+  color: var(--numeral-hover);
+}
+
+/* Subtle film grain texture overlay (Grainient Supply aesthetic) */
+.grain-overlay {
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+  opacity: 0.032;
+}
+
+.dark .grain-overlay {
+  opacity: 0.048;
+}
+
+/* Light left-side atmospheric wash leaving the Kenyan house & charcoal roof crisp on the right */
+.hero-scrim-light {
+  background: linear-gradient(
+    98deg,
+    rgba(250, 251, 249, 0.94) 0%,
+    rgba(250, 251, 249, 0.84) 30%,
+    rgba(250, 251, 249, 0.44) 44%,
+    rgba(250, 251, 249, 0.0) 58%
+  );
+}
+
+/* Deep evening scrim for dark hero left-side legibility while keeping the roof clear */
+.hero-scrim-dark {
+  background: linear-gradient(
+    98deg,
+    rgba(6, 10, 8, 0.92) 0%,
+    rgba(6, 10, 8, 0.78) 32%,
+    rgba(6, 10, 8, 0.34) 52%,
+    rgba(6, 10, 8, 0.04) 74%
+  );
+}
+
+/* Dedicated tablet scrim keeping headline crisp while showcasing the right-side roofline */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .hero-scrim-light {
+    background: linear-gradient(
+      98deg,
+      rgba(250, 251, 249, 0.96) 0%,
+      rgba(250, 251, 249, 0.90) 46%,
+      rgba(250, 251, 249, 0.62) 64%,
+      rgba(250, 251, 249, 0.0) 80%
+    );
+  }
+  .hero-scrim-dark {
+    background: linear-gradient(
+      98deg,
+      rgba(6, 10, 8, 0.94) 0%,
+      rgba(6, 10, 8, 0.84) 48%,
+      rgba(6, 10, 8, 0.44) 68%,
+      rgba(6, 10, 8, 0.06) 86%
+    );
+  }
+}
+
+/* Mobile: crisp unobstructed house & charcoal roof up top, seamless fade into copy below */
+@media (max-width: 767px) {
+  .hero-scrim-light {
+    background: linear-gradient(
+      180deg,
+      rgba(250, 251, 249, 0.0) 0%,
+      rgba(250, 251, 249, 0.0) 31%,
+      rgba(250, 251, 249, 0.85) 42%,
+      rgba(250, 251, 249, 1) 47%,
+      rgba(250, 251, 249, 1) 100%
+    );
+  }
+  .hero-scrim-dark {
+    background: linear-gradient(
+      180deg,
+      rgba(6, 10, 8, 0.14) 0%,
+      rgba(6, 10, 8, 0.08) 31%,
+      rgba(7, 10, 8, 0.86) 42%,
+      rgba(7, 10, 8, 1) 47%,
+      rgba(7, 10, 8, 1) 100%
+    );
+  }
+}
+
+/* Diagonal architectural light-beam sheen for dark bands (antislop + style.ai.id feel) */
+.light-beam-diagonal {
+  background-image:
+    linear-gradient(
+      126deg,
+      transparent 10%,
+      rgba(255, 255, 255, 0.055) 26%,
+      transparent 38%,
+      rgba(130, 196, 147, 0.09) 56%,
+      transparent 72%
+    );
+  pointer-events: none;
+}
+
+.cta-beam-band {
+  background-color: var(--color-band-bg);
+}
+
+/* Subtle architectural corrugation texture overlay for product stages (PatternCraft aesthetic) */
+.corrugation-stage {
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 18px,
+    rgba(17, 21, 19, 0.025) 18px,
+    rgba(17, 21, 19, 0.025) 20px
+  );
+}
+
+.dark .corrugation-stage {
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 18px,
+    rgba(238, 243, 239, 0.032) 18px,
+    rgba(238, 243, 239, 0.032) 20px
+  );
+}
+
+/* Subtle horizontal scrollbar hide for the product rail */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Leaflet map container respects our radius & theme with clean desaturated OSM tiles */
+.leaflet-container {
+  font-family: var(--font-body);
+  background: var(--color-surface-2);
+  z-index: 1;
+}
+
+.kisumu-map-tiles {
+  filter: saturate(0.58) contrast(0.96);
+}
+
+.dark .kisumu-map-tiles {
+  filter: invert(0.92) hue-rotate(155deg) saturate(0.52) brightness(0.88);
+}
+
+.dark .leaflet-control-attribution {
+  background: rgba(7, 10, 8, 0.84);
+  color: #9eb0a4;
+}
+.dark .leaflet-control-attribution a {
+  color: #eef3ef;
+}
+.dark .leaflet-control-zoom a {
+  background: #141c18;
+  color: #eef3ef;
+  border-color: rgba(234, 240, 235, 0.14);
+}
+.dark .leaflet-control-zoom a:hover {
+  background: #1b2620;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .kinetic-label > span {
+    transition: none;
+  }
+  .spotlight-card,
+  .spotlight-card::before {
+    transition: none;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }
