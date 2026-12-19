@@ -57,30 +57,14 @@ export function Nav({ theme, onSelectTheme }: NavProps) {
           to="/"
           className="font-display font-bold text-[0.98rem] sm:text-[1.02rem] tracking-[-0.03em] text-[var(--color-text)] whitespace-nowrap shrink-0 flex items-center gap-2 sm:gap-2.5"
         >
-          <svg
-            width="18"
-            height="14"
-            viewBox="0 0 18 14"
-            fill="none"
-            aria-hidden="true"
-            className="shrink-0 text-[var(--color-accent)]"
-          >
-            <path
-              d="M1.5 11.5L9 3L16.5 11.5"
-              stroke="currentColor"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-            <path
-              d="M5 11.5L9 7L13 11.5"
-              stroke="currentColor"
-              strokeWidth="1.4"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeOpacity="0.55"
-            />
-          </svg>
+          <img
+            src={SITE.logo}
+            alt="Brian Agencies logo"
+            width={180}
+            height={140}
+            referrerPolicy="no-referrer"
+            className="shrink-0 h-5 sm:h-6 w-auto object-contain"
+          />
           {SITE.name}
         </Link>
 

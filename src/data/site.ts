@@ -12,7 +12,7 @@ export const SITE = {
   whatsappBase: 'https://wa.me/254741776468',
   heroImageLight: '/images/kenya-roofing-hero.jpg',
   heroImageDark: '/images/kenya-roofing-hero.jpg',
-  ursaLogo: '/assets/images/URSA-LOGO-1-1-1_No_Bg_39aec9ac.png',
+  logo: '/logo.png',
   // Kisumu CBD general coordinates — TODO(owner): replace with exact yard or office pin
   mapCoords: {
     lat: -0.0917,
@@ -93,6 +93,11 @@ export const COMPANY_OPERATIONS = [
     title: 'After-enquiry follow-through',
     body: 'Consistent accountability from first WhatsApp message through order confirmation and delivery arrival on site.',
   },
+] as const;
+
+export const LEGAL_LINKS = [
+  { label: 'Privacy Policy', to: '/privacy' },
+  { label: 'Terms of Service', to: '/terms' },
 ] as const;
 
 export const FAQ_ITEMS = [
